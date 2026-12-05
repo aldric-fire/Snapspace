@@ -1,0 +1,126 @@
+import { LayoutDefinition, LayoutId } from '@/types';
+
+export const LAYOUTS: Record<LayoutId, LayoutDefinition> = {
+  'strip-4': {
+    id: 'strip-4',
+    name: 'Classic 4-Cut Strip',
+    shortName: '4-Cut Strip',
+    description: 'Traditional vertical four-frame photobooth strip.',
+    shotCount: 4,
+    canvasWidth: 900,
+    canvasHeight: 2400,
+    headerSpace: 0.04,
+    footerSpace: 0.11,
+    slots: [
+      { index: 0, x: 0.08, y: 0.05, w: 0.84, h: 0.195 },
+      { index: 1, x: 0.08, y: 0.26, w: 0.84, h: 0.195 },
+      { index: 2, x: 0.08, y: 0.47, w: 0.84, h: 0.195 },
+      { index: 3, x: 0.08, y: 0.68, w: 0.84, h: 0.195 },
+    ],
+  },
+  'strip-2': {
+    id: 'strip-2',
+    name: '2-Cut Duo Strip',
+    shortName: '2-Cut',
+    description: 'Two generous portrait frames stacked vertically.',
+    shotCount: 2,
+    canvasWidth: 1000,
+    canvasHeight: 1550,
+    headerSpace: 0.05,
+    footerSpace: 0.12,
+    slots: [
+      { index: 0, x: 0.08, y: 0.06, w: 0.84, h: 0.39 },
+      { index: 1, x: 0.08, y: 0.48, w: 0.84, h: 0.39 },
+    ],
+  },
+  'strip-3': {
+    id: 'strip-3',
+    name: '3-Cut Trio Strip',
+    shortName: '3-Cut',
+    description: 'Balanced three-frame vertical story strip.',
+    shotCount: 3,
+    canvasWidth: 960,
+    canvasHeight: 2050,
+    headerSpace: 0.045,
+    footerSpace: 0.11,
+    slots: [
+      { index: 0, x: 0.08, y: 0.055, w: 0.84, h: 0.255 },
+      { index: 1, x: 0.08, y: 0.33, w: 0.84, h: 0.255 },
+      { index: 2, x: 0.08, y: 0.605, w: 0.84, h: 0.255 },
+    ],
+  },
+  'grid-2x2': {
+    id: 'grid-2x2',
+    name: '2 × 2 Photo Grid',
+    shortName: '2×2 Grid',
+    description: 'Square-friendly 4-photo grid ideal for sharing.',
+    shotCount: 4,
+    canvasWidth: 1600,
+    canvasHeight: 1900,
+    headerSpace: 0.05,
+    footerSpace: 0.12,
+    slots: [
+      { index: 0, x: 0.06, y: 0.06, w: 0.42, h: 0.38 },
+      { index: 1, x: 0.52, y: 0.06, w: 0.42, h: 0.38 },
+      { index: 2, x: 0.06, y: 0.47, w: 0.42, h: 0.38 },
+      { index: 3, x: 0.52, y: 0.47, w: 0.42, h: 0.38 },
+    ],
+  },
+  'strip-horizontal': {
+    id: 'strip-horizontal',
+    name: 'Horizontal Cinema Strip',
+    shortName: 'Horizontal',
+    description: 'Widescreen panoramic strip with 4 side-by-side frames.',
+    shotCount: 4,
+    canvasWidth: 2400,
+    canvasHeight: 960,
+    headerSpace: 0.08,
+    footerSpace: 0.14,
+    slots: [
+      { index: 0, x: 0.04, y: 0.12, w: 0.215, h: 0.68 },
+      { index: 1, x: 0.275, y: 0.12, w: 0.215, h: 0.68 },
+      { index: 2, x: 0.51, y: 0.12, w: 0.215, h: 0.68 },
+      { index: 3, x: 0.745, y: 0.12, w: 0.215, h: 0.68 },
+    ],
+  },
+  'polaroid-collage': {
+    id: 'polaroid-collage',
+    name: 'Polaroid Collage',
+    shortName: 'Polaroid',
+    description: 'Playfully angled instant prints with classic thick bottom borders.',
+    shotCount: 4,
+    canvasWidth: 1700,
+    canvasHeight: 1950,
+    headerSpace: 0.06,
+    footerSpace: 0.1,
+    slots: [
+      { index: 0, x: 0.08, y: 0.07, w: 0.4, h: 0.36, rotation: -3.2, polaroidBottomPad: 0.06 },
+      { index: 1, x: 0.53, y: 0.09, w: 0.4, h: 0.36, rotation: 2.8, polaroidBottomPad: 0.06 },
+      { index: 2, x: 0.09, y: 0.49, w: 0.4, h: 0.36, rotation: 2.1, polaroidBottomPad: 0.06 },
+      { index: 3, x: 0.52, y: 0.47, w: 0.4, h: 0.36, rotation: -2.6, polaroidBottomPad: 0.06 },
+    ],
+  },
+  'freeform-collage': {
+    id: 'freeform-collage',
+    name: 'Editorial Freeform',
+    shortName: 'Freeform',
+    description: 'Asymmetric hero + trio magazine layout.',
+    shotCount: 4,
+    canvasWidth: 1650,
+    canvasHeight: 1950,
+    headerSpace: 0.05,
+    footerSpace: 0.1,
+    slots: [
+      { index: 0, x: 0.06, y: 0.06, w: 0.56, h: 0.52 },
+      { index: 1, x: 0.65, y: 0.06, w: 0.29, h: 0.245 },
+      { index: 2, x: 0.65, y: 0.335, w: 0.29, h: 0.245 },
+      { index: 3, x: 0.06, y: 0.61, w: 0.88, h: 0.26 },
+    ],
+  },
+};
+
+export const LAYOUT_LIST: LayoutDefinition[] = Object.values(LAYOUTS);
+
+export function getLayout(id: LayoutId): LayoutDefinition {
+  return LAYOUTS[id] ?? LAYOUTS['strip-4'];
+}

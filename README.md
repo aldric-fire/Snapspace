@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SNAPSPACE — Customisable Web Photobooth Platform
 
-## Getting Started
+SNAPSPACE is a browser-based digital photobooth platform combining a **Personal Photobooth**, a non-destructive **Creative Editing Studio**, and a first-class **Event Mode** with branded QR photobooths and moderated shared galleries—all powered by one modular client-side engine.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> **Camera Note:** WebRTC camera capture requires `localhost` or `https://`. If no camera is connected or permissions are denied, SNAPSPACE automatically offers **Upload Photos** and **Studio Demo Shots** so you can still test the full editing and export pipeline.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Core Modules
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Theme Engine** (`src/engines/themes/themes.ts`): 6 distinct declarative themes (*Korean Life4Cuts*, *Y2K Digital Camera*, *Vintage Film*, *Cyberpunk*, *Scrapbook Journal*, *Minimalist Studio*) + **Theme Mixing** overrides.
+- **Layout Engine** (`src/engines/layouts/layouts.ts`): 7 layouts (*4-Cut Strip*, *2-Cut*, *3-Cut*, *2×2 Grid*, *Horizontal Cinema Strip*, *Polaroid Collage*, *Editorial Freeform*).
+- **Camera Engine** (`src/engines/camera/useCamera.ts`): WebRTC `MediaDevices` capture, front/rear switching, mirror mode, configurable countdowns (0s/3s/5s/10s), shutter flash, and individual slot retakes.
+- **Canvas 2D Render & Export Engine** (`src/engines/render/canvasRenderer.ts`, `src/engines/export/exportEngine.ts`): Dedicated high-resolution PNG/JPEG rendering pipeline (no DOM screenshot hacks) supporting filters, 7 tone sliders, film sprockets, light leaks, scanlines, glitch, washi tape, draggable stickers/shapes/text, freehand doodles, event logos, and printable QR posters.
+- **Event Mode** (`src/app/events/`, `src/app/event/[slug]/`): 4-step Event Creation Wizard, dedicated `/event/[slug]` URLs, printable QR posters, password & expiry access controls, Organiser Dashboard, and opt-in moderated Shared Galleries.
+- **Personal Library** (`src/app/library/`): Zero-signup guest access, optional local profile, saved Theme Mix presets, favorite themes, and saved compositions.
+- **Supabase Cloud Schema** (`supabase/schema.sql`): Production PostgreSQL schema with Row-Level Security ready when you want to add multi-user cloud persistence.
